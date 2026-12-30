@@ -7,7 +7,6 @@
 <title>Bài 19. Phương trình đường thẳng</title>
 <meta name="description" content="Bài học video tự dừng để hỏi, 8 trạm và 10 câu luyện tập.">
 <meta property="og:title" content="Bài 19. Phương trình đường thẳng"><meta property="og:description" content="Bài học video tự dừng để hỏi, 8 trạm và 10 câu luyện tập.">
-<meta property="og:image" content="https://i.ytimg.com/vi/9OIeIHbMCkg/hqdefault.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
@@ -38,10 +37,20 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h1,h2,h3{line-height:1
 .luoi{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px}
 .man{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
 .man iframe,.man>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.man>.bia{position:absolute;inset:0;width:100%;height:100%;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#fff;background:linear-gradient(135deg,#10302f,#2347b8)}
+.bia-nhan{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd24a}
+.bia-ten{font-size:clamp(22px,4vw,38px);font-weight:800;line-height:1.2;max-width:80%}
+.bia-phat{width:72px;height:72px;border-radius:50%;background:#e62117;color:#fff;font-size:30px;display:grid;place-items:center;padding-left:6px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.bia-gv{font-size:14px;font-weight:600;color:#dbe7ff}
 .man>.anh-gv{inset:auto;right:12px;bottom:52px;width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:3;pointer-events:none}
 .anh-gv img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45)}
 .anh-gv span{background:rgba(16,48,47,.88);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}
-@media(max-width:640px){.anh-gv img{width:56px;height:56px}.man>.anh-gv{right:8px;bottom:44px}.anh-gv span{font-size:11px}}
+@media(max-width:640px){.anh-gv img{width:56px;height:56px}.man>.bia{position:absolute;inset:0;width:100%;height:100%;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#fff;background:linear-gradient(135deg,#10302f,#2347b8)}
+.bia-nhan{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd24a}
+.bia-ten{font-size:clamp(22px,4vw,38px);font-weight:800;line-height:1.2;max-width:80%}
+.bia-phat{width:72px;height:72px;border-radius:50%;background:#e62117;color:#fff;font-size:30px;display:grid;place-items:center;padding-left:6px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.bia-gv{font-size:14px;font-weight:600;color:#dbe7ff}
+.man>.anh-gv{right:8px;bottom:44px}.anh-gv span{font-size:11px}}
 .loi{display:grid!important;place-content:center;text-align:center;padding:20px;background:#0a1f1f}.loi[hidden]{display:none!important}.loi a{color:var(--phan)}
 .truc{position:relative;height:58px;margin:18px 14px 0 4px;touch-action:manipulation}
 .truc .duong{position:absolute;left:0;right:-10px;top:15px;height:2px;background:#7fa19d}
@@ -138,7 +147,7 @@ button:disabled{cursor:default}.o-dung{border-color:var(--dung)!important;backgr
   <div class="bang" id="bang">
     <div class="khung luoi">
       <div class="cot">
-        <div class="man"><div id="yt"></div><div class="anh-gv" id="anh-gv" hidden><img id="anh-gv-img" alt="Ảnh giáo viên"><span id="anh-gv-ten"></span></div><div class="loi" id="yt-loi" hidden></div></div>
+        <div class="man"><div id="yt"></div><div class="anh-gv" id="anh-gv" hidden><img id="anh-gv-img" alt="Ảnh giáo viên"><span id="anh-gv-ten"></span></div><button class="bia" id="bia" aria-label="Phát video bài học"><span class="bia-nhan" id="bia-nhan"></span><span class="bia-ten" id="bia-ten"></span><span class="bia-phat">▶</span><span class="bia-gv" id="bia-gv"></span></button><div class="loi" id="yt-loi" hidden></div></div>
         <div class="truc" id="truc"></div>
         <div class="duoi"><span id="tt" role="status"></span><span class="nut-nho"><button id="n-lui">Lùi 10 giây</button><button id="n-to">Phóng to</button></span></div>
       </div>
@@ -203,7 +212,7 @@ function loiVideo(s){const e=$('yt-loi');e.hidden=false;e.innerHTML=`<p>${s}</p>
 window.onYouTubeIframeAPIReady=()=>{P=new YT.Player('yt',{videoId:B.video,playerVars:{playsinline:1,rel:0,fs:0,start:Math.floor(S.cuoi)||0},events:{
   onReady:()=>{san=true;clearTimeout(cho);$('yt-loi').hidden=true;const d=P.getDuration();if(d>30){dai=d;veTruc()}truoc=S.cuoi;veTT()},
   onError:e=>loiVideo([101,150,153].includes(e.data)?'Chủ video không cho phát ở trang khác, hoặc trang đang mở trực tiếp từ máy. Hãy mở bằng link web.':'Không phát được video này.'),
-  onStateChange:e=>{const d=P.getDuration();if(d>30&&Math.abs(d-dai)>1){dai=d;veTruc()}if(e.data===1){if(dangHoi){P.pauseVideo();return}lucTruoc=performance.now()}else luu();veTT(e.data)}}})};
+  onStateChange:e=>{if(e.data===1)$('bia').hidden=true;const d=P.getDuration();if(d>30&&Math.abs(d-dai)>1){dai=d;veTruc()}if(e.data===1){if(dangHoi){P.pauseVideo();return}lucTruoc=performance.now()}else luu();veTT(e.data)}}})};
 const cho=setTimeout(()=>{if(!san)loiVideo('Video tải chậm hoặc mạng đang chặn YouTube.')},15000);
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
 setInterval(()=>{if(!san||P.getPlayerState()!==1||dangHoi)return;
@@ -216,7 +225,7 @@ setInterval(()=>{if(!san||P.getPlayerState()!==1||dangHoi)return;
   truoc=S.cuoi=t;lucTruoc=n;$('qua').style.width=Math.min(100,t/dai*100)+'%';
   if(Math.floor(n/5000)!==tam){tam=Math.floor(n/5000);luu();veTT(1)}
 },250);
-function toi(t,phat=true){di('video');if(!san){bao('Video chưa sẵn sàng.');return}truoc=t;lucTruoc=performance.now();P.seekTo(t,true);if(phat)P.playVideo()}
+function toi(t,phat=true){$('bia').hidden=true;di('video');if(!san){bao('Video chưa sẵn sàng.');return}truoc=t;lucTruoc=performance.now();P.seekTo(t,true);if(phat)P.playVideo()}
 const phanXem=()=>Math.min(100,Math.round(Object.keys(S.xem).length/Math.ceil(dai/10)*100));
 function veTT(st){const c=choT(),t=S.cuoi;$('tt').textContent=!san?'Đang nối tới YouTube…':!c?`Đã qua hết trạm. Đã xem ${phanXem()}% video.`:st===1?`${gio(t)} / ${gio(dai)}. Trạm kế tiếp lúc ${gio(c.luc)}.`:t>5?`Đang dừng ở ${gio(t)}. Bấm phát để học tiếp.`:'Bấm phát để bắt đầu. Video sẽ tự dừng khi tới trạm.'}
 function veTruc(){const b=dai>5400?1200:dai>2400?600:dai>900?300:dai>300?60:30;let h='<div class="duong"></div><div class="qua" id="qua"></div>';
@@ -327,6 +336,8 @@ function veGV(){$('gv').hidden=false;const doc=s=>{const p=s.split(':').map(Numb
 function tai(s,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download=n;a.click()}
 /* ---------- khởi động ---------- */
 function veHet(){veTen();veDS();veNho();veTab()}
+$('bia-nhan').textContent=B.nhan||'';$('bia-ten').textContent=B.tieu_de;$('bia-gv').textContent=B.giao_vien?'Câu hỏi tương tác: '+B.giao_vien:'';
+$('bia').onclick=()=>{$('bia').hidden=true;if(san)P.playVideo();else{const doi=setInterval(()=>{if(san){clearInterval(doi);P.playVideo()}},300);setTimeout(()=>clearInterval(doi),15000)}};
 if(B.anh_giao_vien){$('anh-gv-img').src=B.anh_giao_vien;$('anh-gv-ten').textContent='GV '+(B.giao_vien||'').split(',')[0];$('anh-gv').hidden=false}
 $('nhan').textContent=B.nhan||'';$('tieude').textContent=B.tieu_de;$('nguon').innerHTML=`Video: <a href="https://youtu.be/${B.video}" target="_blank" rel="noopener">${thoat(B.ten_video||B.tieu_de)}</a>${B.kenh?', kênh '+thoat(B.kenh):''}.${B.giao_vien?' Câu hỏi: '+thoat(B.giao_vien)+'.':''}`;
 veHet();if(GV)veGV();
